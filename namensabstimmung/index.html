@@ -85,7 +85,7 @@ form button{background:var(--ink);color:var(--bg)}
   </g>
  </svg>
  <h1>Wie soll er heißen?</h1>
- <p class="sub">Unser kleiner Junge ist unterwegs – und ihr dürft mitentscheiden. Jede Person hat eine Stimme und kann sie jederzeit ändern.</p>
+ <p class="sub">Unser kleiner Junge ist unterwegs – und ihr dürft mitentscheiden. Jede Person hat eine geheime Stimme und kann sie jederzeit ändern. Die Ergebnisse sehen nur die Eltern.</p>
 </header>
 <main>
  <div class="status"><span class="live"><span class="dot off" id="dot"></span><span id="liveTxt">Verbinde …</span></span><span id="total"></span></div>
@@ -93,7 +93,7 @@ form button{background:var(--ink);color:var(--bg)}
  <ul class="list" id="list"></ul>
  <section class="admin" id="admin" hidden>
   <h2>Namen verwalten</h2>
-  <p>Nur ihr als Eltern seht diesen Bereich. Neue Namen erscheinen sofort bei allen.</p>
+  <p>Nur du siehst diesen Bereich und die Ergebnisse oben. Alle anderen sehen nur die Namen und ihre eigene Stimme. Neue Namen erscheinen sofort bei allen.</p>
   <form id="addForm"><input id="newName" maxlength="40" placeholder="Name hinzufügen, z. B. Jonas" autocomplete="off" aria-label="Neuer Name"><button type="submit">Hinzufügen</button></form>
   <div class="msg" id="adminMsg" role="status"></div>
  </section>
@@ -126,9 +126,17 @@ function draw(){
  const rows=names.map(n=>({...n,voters:counted.filter(v=>v.choice===n.id).map(v=>v.id)}))
   .sort((a,b)=>b.voters.length-a.voters.length||String(a.name).localeCompare(String(b.name),'de'));
  const max=rows.length?rows[0].voters.length:0;
- $('#total').textContent=total===1?'1 Stimme abgegeben':total+' Stimmen abgegeben';
+ $('#total').textContent=owner?(total===1?'1 Stimme abgegeben':total+' Stimmen abgegeben'):(mine?'Danke, deine Stimme ist gespeichert':'Du hast noch nicht abgestimmt');
  if(!rows.length){
   $('#list').innerHTML=`<li class="empty">${owner?'Noch keine Namen. Fügt unten eure Favoriten hinzu – sie erscheinen sofort bei allen.':'Hier stehen bald die Namen zur Auswahl. Schau gleich noch einmal vorbei – die Seite aktualisiert sich von selbst.'}</li>`;
+  return;
+ }
+ if(!owner){
+  rows.sort((a,b)=>String(a.name).localeCompare(String(b.name),'de'));
+  $('#list').innerHTML=rows.map(r=>{const me=r.id===mine;return `<li class="card${me?' mine':''}">
+   <div class="nm">${esc(r.name)}</div>
+   <div><button class="vote${me?' on':''}" data-vote="${esc(r.id)}" ${(!uid||!canWrite||busy)?'disabled':''}>${me?'Deine Stimme ✓':'Dafür stimmen'}</button></div>
+  </li>`}).join('');
   return;
  }
  $('#list').innerHTML=rows.map(r=>{
