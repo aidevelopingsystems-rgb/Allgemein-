@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wie soll er heißen?</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tender, warm, family – few hues, lots of air.
+   IDEA: a nursery crib card under a hanging baby mobile.
+   PICTURE: a gently swinging mobile with moon, stars and a cloud above the name cards.
+   COLOUR and TYPE: sky blue field, white cards, coral accent for "your vote"; Nunito 900/400.
+   LAYOUT: centred header with mobile, then one calm column of cards. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#f6f9fd,#0d1828);--sky:light-dark(#bfdcf3,#16294a);--card:light-dark(#ffffff,#15233a);
+ --ink:light-dark(#18304d,#e8f0fa);--soft:light-dark(#5a7190,#9fb4cf);--line:light-dark(#dbe6f1,#24395a);
+ --bar:light-dark(#8fc0ea,#3f6fa8);--acc:light-dark(#d9553b,#ff8a70);--accbg:light-dark(#fdece8,#3a2026);
+ --star:light-dark(#f6c445,#f6d36b);--cloud:light-dark(#ffffff,#d9e5f3)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--sky);text-align:center;padding:0 max(5vw,16px) clamp(28px,4vw,48px)}
+.mob{display:block;margin:0 auto;width:min(340px,80vw);height:auto}
+.swing{transform-origin:170px 0;animation:sw 7s ease-in-out infinite alternate}
+@keyframes sw{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+@media(prefers-reduced-motion:reduce){.swing,.dot{animation:none!important}}
+h1{font-weight:900;font-size:clamp(32px,6vw,50px);line-height:1.05;margin:4px 0 10px;text-wrap:balance}
+h2{font-weight:900;font-size:22px;margin:0 0 4px}
+.sub{color:var(--soft);max-width:34em;margin:0 auto;font-size:17px}
+main{max-width:720px;margin:0 auto;padding:clamp(24px,4vw,44px) max(4vw,16px) 64px}
+.status{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;color:var(--soft);font-size:14px;margin-bottom:18px}
+.live{display:inline-flex;align-items:center;gap:8px}
+.dot{width:9px;height:9px;border-radius:50%;background:#3cb371;animation:pl 2s infinite}
+.dot.off{background:#c0c7d0;animation:none}
+@keyframes pl{50%{opacity:.35}}
+.note{background:var(--accbg);border:1px solid var(--acc);border-radius:16px;padding:16px 18px;margin-bottom:16px}
+.list{display:grid;gap:14px;list-style:none;margin:0;padding:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:center;box-shadow:0 2px 0 var(--line)}
+.card.mine{border-color:var(--acc);box-shadow:0 2px 0 var(--acc)}
+.nm{font-weight:900;font-size:clamp(24px,4.5vw,32px);line-height:1.1;overflow-wrap:anywhere}
+.lead{display:inline-block;font-size:13px;font-weight:800;color:var(--acc);margin-left:6px;vertical-align:middle;white-space:nowrap}
+.cnt{text-align:right;font-weight:800;white-space:nowrap}
+.cnt small{display:block;font-weight:600;color:var(--soft);font-size:13px}
+.track{grid-column:1/-1;height:12px;border-radius:99px;background:var(--line);overflow:hidden}
+.fill{height:100%;border-radius:99px;background:var(--bar);transition:width .6s ease}
+.foot{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:6px}
+.who{display:flex;flex-wrap:wrap;gap:6px;color:var(--soft);font-size:14px}
+.chip{background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:2px 10px;white-space:nowrap}
+button,.btn{font:inherit;font-weight:800;min-height:44px;padding:0 18px;border-radius:99px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;text-decoration:none;white-space:nowrap}
+button:focus-visible,input:focus-visible,.btn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button:disabled{opacity:.5;cursor:default}
+.vote.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.quiet{border:0;color:var(--soft);font-weight:600;padding:0 10px}
+.empty{text-align:center;color:var(--soft);padding:32px 12px;border:2px dashed var(--line);border-radius:20px;list-style:none}
+.panel{margin-top:36px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
+.panel>p{margin:0 0 14px;color:var(--soft);font-size:14px}
+form{display:flex;gap:10px;flex-wrap:wrap}
+input{flex:1 1 200px;font:inherit;font-size:16px;min-height:44px;padding:0 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+form button{background:var(--ink);color:var(--bg)}
+.msg{min-height:1.4em;font-size:14px;color:var(--acc);margin-top:8px}
+.rows{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:12px}
+.row{border-top:1px solid var(--line);padding-top:12px;display:grid;gap:8px}
+.row .top{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center}
+.row b{font-size:18px}
+.tag{font-size:13px;font-weight:800;border-radius:99px;padding:2px 10px;white-space:nowrap}
+.tag.yes{background:light-dark(#e3f4ea,#1d3a2b);color:light-dark(#1f7a47,#7ed3a2)}
+.tag.no{background:var(--bg);color:var(--soft);border:1px solid var(--line)}
+.linkrow{display:flex;gap:8px;flex-wrap:wrap}
+.linkrow input{font-size:14px;flex:1 1 220px}
+.small{font-size:14px;min-height:40px;padding:0 14px}
+</style>
+</head>
+<body data-t="<?= token ?>">
+<header>
+ <svg class="mob" viewBox="0 0 340 190" role="img" aria-label="Baby-Mobile mit Mond, Sternen und Wolke">
+  <line x1="170" y1="0" x2="170" y2="26" stroke="var(--soft)" stroke-width="2"/>
+  <g class="swing">
+   <path d="M60 30 Q170 14 280 30" fill="none" stroke="var(--soft)" stroke-width="3" stroke-linecap="round"/>
+   <circle cx="170" cy="23" r="5" fill="var(--soft)"/>
+   <g stroke="var(--soft)" stroke-width="1.5">
+    <line x1="70" y1="29" x2="70" y2="96"/><line x1="125" y1="24" x2="125" y2="132"/>
+    <line x1="215" y1="24" x2="215" y2="118"/><line x1="270" y1="29" x2="270" y2="82"/>
+   </g>
+   <g fill="var(--star)">
+    <path id="st" d="M0-15 4.4-4.6 15.7-4.6 6.6 2.3 9.8 13.2 0 6.9-9.8 13.2-6.6 2.3-15.7-4.6-4.4-4.6Z" transform="translate(70 108)"/>
+    <use href="#st" transform="translate(200 -12) scale(.8)"/>
+    <path d="M214 120a22 22 0 1 0 20 30a18 18 0 1 1-20-30Z"/>
+   </g>
+   <path d="M100 150a14 14 0 0 1 10-20a17 17 0 0 1 31 2a12 12 0 0 1 9 18Z" fill="var(--cloud)" stroke="var(--line)" stroke-width="1.5"/>
+  </g>
+ </svg>
+ <h1>Wie soll er heißen?</h1>
+ <p class="sub" id="sub">Unser kleiner Junge ist unterwegs – und ihr dürft mitentscheiden.</p>
+</header>
+<main>
+ <div class="status"><span class="live"><span class="dot off" id="dot"></span><span id="liveTxt">Lade …</span></span><span id="total"></span></div>
+ <div id="notes"></div>
+ <ul class="list" id="list"></ul>
+
+ <section class="panel" id="pNames" hidden>
+  <h2>Namen zur Auswahl</h2>
+  <p>Neue Namen erscheinen sofort bei allen. Beim Entfernen verfallen die Stimmen für diesen Namen.</p>
+  <form id="fName"><input id="iName" maxlength="40" placeholder="Name hinzufügen, z. B. Jonas" autocomplete="off" aria-label="Neuer Name"><button type="submit">Hinzufügen</button></form>
+  <div class="msg" id="mName" role="status"></div>
+ </section>
+
+ <section class="panel" id="pVoters" hidden>
+  <h2>Wer darf abstimmen?</h2>
+  <p>Trag hier jedes Familienmitglied ein. Jede Person bekommt einen eigenen Link – kein Konto, kein Passwort. Schick den Link nur an diese Person.</p>
+  <form id="fVoter"><input id="iVoter" maxlength="40" placeholder="z. B. Oma Rita" autocomplete="off" aria-label="Name des Familienmitglieds"><button type="submit">Link erstellen</button></form>
+  <div class="msg" id="mVoter" role="status"></div>
+  <ul class="rows" id="voters"></ul>
+ </section>
+
+ <section class="panel" id="pReset" hidden>
+  <h2>Abstimmung neu starten</h2>
+  <p>Löscht alle abgegebenen Stimmen. Namen und Links bleiben erhalten.</p>
+  <button id="bReset" class="small">Alle Stimmen löschen</button>
+ </section>
+</main>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const T=document.body.dataset.t||'';
+let S=null,busy=false,pending=false,fails=0;
+const call=(fn,...a)=>new Promise((res,rej)=>google.script.run.withSuccessHandler(res).withFailureHandler(rej)[fn](...a));
+const errText=e=>String((e&&e.message)||e||'Unbekannter Fehler').replace(/^.*Error:\s*/,'');
+function note(t){$('#notes').innerHTML=t?`<div class="note">${esc(t)}</div>`:''}
+function setLive(ok,txt){$('#dot').className='dot'+(ok?'':' off');$('#liveTxt').textContent=txt}
+
+function apply(st){
+ if(!st)return;
+ if(st.error){S=null;setLive(false,'Kein Zugang');note(st.error);$('#list').innerHTML='';return}
+ S=st;fails=0;setLive(true,'Live – aktualisiert sich automatisch');note('');draw();
+}
+
+function draw(){
+ if(!S)return;
+ const admin=S.role==='admin';
+ ['#pNames','#pVoters','#pReset'].forEach(id=>$(id).hidden=!admin);
+ if(admin)return drawAdmin();
+ $('#sub').textContent=`Hallo ${S.me}! Unser kleiner Junge ist unterwegs – welcher Name gefällt dir am besten? Du hast eine Stimme und kannst sie jederzeit ändern. Die Ergebnisse sehen nur die Eltern.`;
+ $('#total').textContent=S.mine?'Danke, deine Stimme ist gespeichert':'Du hast noch nicht abgestimmt';
+ const rows=[...S.names].sort((a,b)=>a.name.localeCompare(b.name,'de'));
+ $('#list').innerHTML=rows.length?rows.map(r=>{const me=r.id===S.mine;return `<li class="card${me?' mine':''}">
+  <div class="nm">${esc(r.name)}</div>
+  <div><button class="vote${me?' on':''}" data-vote="${esc(r.id)}" ${busy?'disabled':''}>${me?'Deine Stimme ✓':'Dafür stimmen'}</button></div></li>`}).join('')
+  :'<li class="empty">Hier stehen bald die Namen zur Auswahl. Die Seite aktualisiert sich von selbst.</li>';
+}
+
+function drawAdmin(){
+ $('#sub').textContent='Dein Admin-Bereich: Nur du siehst die Ergebnisse. Gib diesen Link nicht weiter.';
+ const valid=new Set(S.names.map(n=>n.id));
+ const voted=S.voters.filter(v=>valid.has(v.choice));
+ $('#total').textContent=`${voted.length} von ${S.voters.length} haben abgestimmt`;
+ const rows=S.names.map(n=>({...n,who:voted.filter(v=>v.choice===n.id).map(v=>v.name)}))
+  .sort((a,b)=>b.who.length-a.who.length||a.name.localeCompare(b.name,'de'));
+ const max=rows.length?rows[0].who.length:0,tot=voted.length;
+ const solo=rows.filter(r=>r.who.length===max).length===1;
+ $('#list').innerHTML=rows.length?rows.map(r=>{const c=r.who.length,pct=tot?Math.round(c/tot*100):0;return `<li class="card">
+  <div class="nm">${esc(r.name)}${c>0&&c===max&&solo?'<span class="lead">aktuell vorne</span>':''}</div>
+  <div class="cnt">${c} ${c===1?'Stimme':'Stimmen'}<small>${pct} %</small></div>
+  <div class="track" aria-hidden="true"><div class="fill" style="width:${tot?c/tot*100:0}%"></div></div>
+  <div class="foot"><div class="who">${r.who.map(w=>`<span class="chip">${esc(w)}</span>`).join('')||'Noch keine Stimmen'}</div>
+  <button class="quiet small" data-delname="${esc(r.id)}">Entfernen</button></div></li>`}).join('')
+  :'<li class="empty">Noch keine Namen. Füge unten eure Favoriten hinzu.</li>';
+ const nameById=Object.fromEntries(S.names.map(n=>[n.id,n.name]));
+ $('#voters').innerHTML=S.voters.length?S.voters.map(v=>{
+  const wa='https://wa.me/?text='+encodeURIComponent(`Hallo ${v.name}! Wir erwarten einen Jungen und möchten wissen, welcher Name dir am besten gefällt. Hier ist dein persönlicher Link zum Abstimmen: ${v.link}`);
+  return `<li class="row"><div class="top"><b>${esc(v.name)}</b>${valid.has(v.choice)?`<span class="tag yes">hat abgestimmt: ${esc(nameById[v.choice])}</span>`:'<span class="tag no">noch nicht abgestimmt</span>'}</div>
+  <div class="linkrow"><input readonly value="${esc(v.link)}" aria-label="Link für ${esc(v.name)}" id="l-${esc(v.id)}">
+  <button class="small" data-copy="${esc(v.id)}">Kopieren</button>
+  <a class="btn small" href="${esc(wa)}" target="_blank" rel="noopener">WhatsApp</a></div>
+  <div><button class="quiet small" data-renew="${esc(v.id)}">Neuen Link erzeugen</button><button class="quiet small" data-delvoter="${esc(v.id)}">Entfernen</button></div></li>`}).join('')
+  :'<li class="row" style="color:var(--soft)">Noch niemand eingetragen.</li>';
+}
+
+async function act(fn,args,msgEl){
+ if(busy)return;busy=true;draw();
+ try{apply(await call(fn,T,...args));if(msgEl)$(msgEl).textContent='';return true}
+ catch(e){if(msgEl)$(msgEl).textContent=errText(e);else note(errText(e));return false}
+ finally{busy=false;draw()}
+}
+function confirmBtn(b,fn){
+ if(b.dataset.ok){fn()}else{const t=b.textContent;b.dataset.ok='1';b.textContent='Wirklich?';setTimeout(()=>{if(b.isConnected){delete b.dataset.ok;b.textContent=t}},4000)}
+}
+
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('button');if(!b||!S)return;
+ if(b.dataset.vote){const id=b.dataset.vote;act('vote',[S.mine===id?null:id])}
+ else if(b.dataset.delname)confirmBtn(b,()=>act('removeName',[b.dataset.delname],'#mName'));
+ else if(b.dataset.delvoter)confirmBtn(b,()=>act('removeVoter',[b.dataset.delvoter],'#mVoter'));
+ else if(b.dataset.renew)confirmBtn(b,()=>act('renewVoter',[b.dataset.renew],'#mVoter'));
+ else if(b.id==='bReset')confirmBtn(b,()=>act('resetVotes',[]));
+ else if(b.dataset.copy){
+  const inp=document.getElementById('l-'+b.dataset.copy);let ok=false;
+  try{await navigator.clipboard.writeText(inp.value);ok=true}catch(_){inp.select();try{ok=document.execCommand('copy')}catch(__){}}
+  b.textContent=ok?'Kopiert ✓':'Markiert – jetzt kopieren';setTimeout(()=>{if(b.isConnected)b.textContent='Kopieren'},2500);
+ }
+});
+$('#fName').addEventListener('submit',async e=>{e.preventDefault();const i=$('#iName');if(i.value.trim()&&await act('addName',[i.value],'#mName'))i.value=''});
+$('#fVoter').addEventListener('submit',async e=>{e.preventDefault();const i=$('#iVoter');if(i.value.trim()&&await act('addVoter',[i.value],'#mVoter'))i.value=''});
+
+async function poll(){
+ if(pending||busy||document.hidden)return;
+ pending=true;
+ try{apply(await call('getState',T))}
+ catch(e){if(++fails>=2)setLive(false,'Verbindung unterbrochen – versuche es weiter …')}
+ finally{pending=false}
+}
+if(!T){setLive(false,'Kein Zugang');note('Bitte öffne die Seite über deinen persönlichen Link.')}
+else{poll();setInterval(poll,5000);document.addEventListener('visibilitychange',poll)}
+}
+</script>
+</body>
+</html>
